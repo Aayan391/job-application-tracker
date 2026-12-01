@@ -1,7 +1,7 @@
 import React, { useState,useEffect } from 'react'
 import axios from 'axios'
 import { useNavigate,useLocation } from 'react-router'
-
+import supabase from '../../supabaseClient'
 export default function Form() {
 let [company,setCompany]=useState('')
 let [role ,setRole]=useState('')
@@ -13,7 +13,7 @@ let [notes,setNotes]=useState('')
 const navigate = useNavigate()
 const location =useLocation()
 const editId=location.state?.id;
-const job=location?.state.job;
+const job=location.state?.job;
 useEffect(()=>{
   if(editId){
    getApplication()
@@ -28,15 +28,23 @@ else if(job){
 
 let getApplication=async()=>{
   try{
-    const response= await axios.get(`http://localhost:3000/applications/${editId}`)
- console.log(response.data);
- setCompany(response.data.company)
- setRole(response.data.role)
- setSalary(response.data.salary)
- setStatus(response.data.status)
- setAppliedDate(response.data.appliedDate)
- setNotes(response.data.notes)
+ const { data, error } = await supabase
+    .from('applications')
+    .select('*')
+    .eq('id', editId)
+    .single()
 
+if (error) {
+    console.log("error", error)
+    return
+}
+
+setCompany(data.company)
+setRole(data.role)
+setSalary(data.salary)
+setStatus(data.status)
+setAppliedDate(data.appliedDate)
+setNotes(data.notes)
 
  
  
@@ -68,19 +76,27 @@ logo:`https://www.google.com/s2/favicons?domain=${company}.com&sz=128`
 
 
 try {
-  let response;
-  if(editId){
-  response= await axios.put(`http://localhost:3000/applications/${editId}`, newApplication)
+ let response;
 
-  }else{  
-   response=await axios.post("http://localhost:3000/applications",
-      newApplication
-      
-  )
- 
-  }
+if (editId) {
+    response = await supabase
+        .from('applications')
+        .update(newApplication)
+        .eq('id', editId)
+} else {
+    response = await supabase
+        .from('applications')
+        .insert([newApplication])
+}
 
-  navigate('/applications')
+if (response.error) {
+    console.log("error", response.error)
+    return
+}
+
+navigate('/applications')
+
+
 
 }catch(error){
   console.log("error",error);

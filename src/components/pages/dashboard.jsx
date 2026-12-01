@@ -7,24 +7,26 @@ import img6 from "../../assets/images/Minimalist Netflix N Emblem.png"
 import { IoIosArrowDropdownCircle } from "react-icons/io";
 import { useState,useEffect } from "react"
 import { Link } from "react-router"
+import supabase from '../../supabaseClient'
 
 function Dashboard() {
 const [Application,SetApplication]=useState([])
-useEffect(()=>{
+useEffect(() => {
+    const getApplications = async () => {
+        const { data, error } = await supabase
+            .from('applications')
+            .select('*')
 
-    
-    fetch(`http://localhost:3000/applications`)
-    .then((response)=>response.json())
-    .then((data)=>{
-            
+        if (error) {
+            console.log("error", error)
+            return
+        }
+
         SetApplication(data)
-    })
-    .catch((error)=>{
-        console.log("error",error);
-        
-    });
- 
-},[]);
+    }
+
+    getApplications()
+}, [])
 
     return (
         <>

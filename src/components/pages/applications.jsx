@@ -7,7 +7,7 @@ import axios from 'axios';
 import { useState, useEffect } from 'react';
 import { BsArrowLeftCircleFill } from "react-icons/bs";
 import { BsArrowRightCircleFill } from "react-icons/bs";
-
+import supabase from '../../supabaseClient'
 import { Link,useLocation,useNavigate } from 'react-router';
 
 export default function Applications() {
@@ -16,13 +16,18 @@ export default function Applications() {
     const [selectedStatus, setSelectedStatus] = useState("All Status")
     const [selectedMonth, setSelectedMonth] = useState("All Months")
     const [selectSort,setSelectSort]=useState("ALL")
-    let appContent = async () => {
-        let apiRes = await axios.get(`http://localhost:3000/applications`)
-        let { data } = apiRes
-        setContent(data)
+   let appContent = async () => {
+    const { data, error } = await supabase
+        .from('applications')
+        .select('*')
 
-
+    if (error) {
+        console.log("Error:", error)
+        return
     }
+
+    setContent(data)
+}
     useEffect(() => {
         appContent()
 
@@ -142,6 +147,7 @@ export default function Applications() {
                                     role={obj.role}
                                     status={obj.status}
                                     appDate={obj.appliedDate}
+                                    onDeleted={() => setContent(prev => prev.filter(item => item.id !== obj.id))}
 
 
                                 />
@@ -181,19 +187,28 @@ export default function Applications() {
 }
 
 
-function AppContent({ id, image, cName, role, status, appDate }) {
+function AppContent({ id, image, cName, role, status, appDate,OnDeleted }) {
 
 const navigate=useNavigate()
 const location=useLocation()
 
-let deleteComponent=async()=>{
-    try{
-        const response=await axios.delete(`http://localhost:3000/applications/${id}`)
-    }catch(error){
-        console.log("error",error);
-        
-    }
+let deleteComponent = async () => {
+    try {
+        const { error } = await supabase
+            .from('applications')
+            .delete()
+            .eq('id', id)
 
+        if (error) {
+            console.log("Error:", error)
+            return
+        }
+
+        OnDeleted()
+
+    } catch (error) {
+        console.log("error", error)
+    }
 }
 
 
