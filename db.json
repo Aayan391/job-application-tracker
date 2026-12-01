@@ -1,0 +1,160 @@
+{
+  "applications": [
+    {
+      "id": "5",
+      "company": "Spotify",
+      "role": "UI Developer",
+      "status": "Rejected",
+      "appliedDate": "2026-10-25",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=spotify.com&sz=128"
+    },
+    {
+      "id": "6",
+      "company": "Netflix",
+      "role": "React Developer",
+      "status": "Applied",
+      "appliedDate": "2026-11-05",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=netflix.com&sz=128"
+    },
+    {
+      "id": "7",
+      "company": "Adobe",
+      "role": "UI/UX Developer",
+      "status": "Under Review",
+      "appliedDate": "2026-11-06",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=adobe.com&sz=128"
+    },
+    {
+      "id": "8",
+      "company": "Apple",
+      "role": "Software Developer",
+      "status": "Interview",
+      "appliedDate": "2026-11-03",
+      "interviewDate": "2026-11-15",
+      "logo": "https://www.google.com/s2/favicons?domain=apple.com&sz=128"
+    },
+    {
+      "id": "9",
+      "company": "IBM",
+      "role": "Backend Developer",
+      "status": "Applied",
+      "appliedDate": "2026-11-07",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=ibm.com&sz=128"
+    },
+    {
+      "id": "10",
+      "company": "PayPal",
+      "role": "Full Stack Developer",
+      "status": "Interview",
+      "appliedDate": "2026-11-06",
+      "interviewDate": "2026-11-17",
+      "logo": "https://www.google.com/s2/favicons?domain=paypal.com&sz=128"
+    },
+    {
+      "id": "11",
+      "company": "Oracle",
+      "role": "JavaScript Developer",
+      "status": "Offer",
+      "appliedDate": "2026-10-20",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=oracle.com&sz=128"
+    },
+    {
+      "id": "12",
+      "company": "Salesforce",
+      "role": "Frontend Engineer",
+      "status": "Under Review",
+      "appliedDate": "2026-11-02",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=salesforce.com&sz=128"
+    },
+    {
+      "id": "13",
+      "company": "Wipro",
+      "role": "Software Engineer",
+      "status": "Rejected",
+      "appliedDate": "2026-10-18",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=wipro.com&sz=128"
+    },
+    {
+      "id": "15",
+      "company": "TCS",
+      "role": "Full Stack Developer",
+      "status": "Interview",
+      "appliedDate": "2026-10-30",
+      "interviewDate": "2026-11-20",
+      "logo": "https://www.google.com/s2/favicons?domain=tcs.com&sz=128"
+    },
+    {
+      "id": "16",
+      "company": "Accenture",
+      "role": "Web Developer",
+      "status": "Offer",
+      "appliedDate": "2026-10-15",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=accenture.com&sz=128"
+    },
+    {
+      "id": "17",
+      "company": "Deloitte",
+      "role": "Frontend Developer",
+      "status": "Under Review",
+      "appliedDate": "2026-11-04",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=deloitte.com&sz=128"
+    },
+    {
+      "id": "18",
+      "company": "Capgemini",
+      "role": "Software Developer",
+      "status": "Rejected",
+      "appliedDate": "2026-10-22",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=capgemini.com&sz=128"
+    },
+    {
+      "id": "19",
+      "company": "Uber",
+      "role": "React Developer",
+      "status": "Applied",
+      "appliedDate": "2026-11-05",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=uber.com&sz=128"
+    },
+    {
+      "id": "20",
+      "company": "Airbnb",
+      "role": "Frontend Engineer",
+      "status": "Applied",
+      "appliedDate": "2026-11-06",
+      "interviewDate": null,
+      "logo": "https://www.google.com/s2/favicons?domain=airbnb.com&sz=128"
+    },
+    {
+      "company": "google",
+      "role": "fullstack",
+      "salary": "7-8 LPA",
+      "status": "Applied",
+      "appliedDate": "2026-11-16",
+      "notes": "best job",
+      "logo": "https://www.google.com/s2/favicons?domain=google.com&sz=128",
+      "id": "BRuHgMEp0Pg"
+    },
+    {
+      "company": "Metics Media",
+      "role": "Content Creator - YouTube",
+      "salary": "$85k - $155k",
+      "status": "Applied",
+      "appliedDate": "2026-11-24",
+      "notes": "",
+      "logo": "https://www.google.com/s2/favicons?domain=Metics Media.com&sz=128",
+      "id": "iivFsFK2g8k"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

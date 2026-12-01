@@ -1,0 +1,148 @@
+import React, { useEffect, useState } from 'react'
+import { FaArrowLeftLong } from "react-icons/fa6";
+import img1 from "../../assets/images/Amazon Logo with Orange Smile Arrow.png"
+import { FaBriefcase } from "react-icons/fa";
+import { FaGlobeAmericas } from "react-icons/fa";
+import { FaCode } from "react-icons/fa";
+import { FaCalendarAlt } from "react-icons/fa";
+import { FaFileLines } from "react-icons/fa6";
+import { BiLinkExternal } from "react-icons/bi";
+import { LuBookmark } from "react-icons/lu";
+import { FaTag } from "react-icons/fa";
+import { Link, useNavigate } from 'react-router';
+import { useParams } from 'react-router';
+import axios from 'axios';
+import { useLocation } from 'react-router';
+
+
+
+
+export default function Applicationdetails() {
+  let {id}=useParams()
+  console.log(id);
+  
+  let location=useLocation()
+let data=location.state?.job
+let joblocation=data?.candidate_required_location
+
+function shortLocation(){
+  if(!joblocation) return "Worldwide"
+  return joblocation.split(",")[0].trim()
+
+}
+
+let navigate=useNavigate();
+
+  return (
+    <>
+    {data&&
+   <>
+<main className='w-full mt-5'>
+  <div className='w-45 flex gap-2 items-center border border-[#ccc] px-2.5 py-1 rounded-[10px] text-xl ml-8'>
+<FaArrowLeftLong/>
+<Link to={`/explore-jobs`}><button>Back To Jobs</button></Link> 
+  </div>
+  {/* main-content */}
+  <div className='w-full max-w-330 justify-center mx-auto flex gap-3 mt-3 px-2.5 py-3'>
+    {/* left-content */}
+    <div className='w-[60%] border border-[#f1f4fe] px-3 py-3 rounded-[10px]'>
+      <div className='flex items-center gap-3'>
+<img src={data.company_logo} alt="" className='w-40'/>
+<div>
+<h3 className='text-2xl font-bold font-raleway text-[#010935]'>{data.company_name}</h3>
+<h2 className='text-xl font-urbanist py-2.5 text-[#010935]'>{data.title}</h2>
+<div className='flex items-center gap-3'>
+  <div className='flex items-center gap-2 text-[#1e3aba] bg-[#dae9fc] px-2.5 py-1 rounded-[10px] '>
+    <FaBriefcase/>
+    <span>{data.job_type}</span>
+  </div>
+   <div className='flex items-center gap-2 text-[#1e3aba] bg-[#dae9fc] px-2.5 py-1 rounded-[10px]'>
+    <FaGlobeAmericas/>
+    <span>{shortLocation()}</span>
+  </div>
+  
+   <div className='flex items-center gap-2 text-[#1e3aba] bg-[#dae9fc] px-2.5 py-1 rounded-[10px]'>
+    <FaCode/>
+    <span>{data.category}</span>
+  </div>
+  
+  
+
+</div>
+<div className='flex items-center gap-3 py-2.5 font-urbanist'>
+  <div>
+    <span className='text-xl text-[#010935]'>{data.salary}</span>
+  </div>
+  <div className='flex items-center gap-2 text-[#474f7a]'>
+<FaCalendarAlt className='text-xl' />
+<span className='text-xl'>Posted 2 Days Ago</span> 
+  </div>
+
+</div>
+</div>
+</div>
+{/* Descrition */}
+<div>
+<div className='flex items-center gap-2 text-xl py-2.5 font-bold text-[#04103e] font-raleway'>
+  <FaFileLines />
+  <span>Job Description</span>
+</div>
+<p dangerouslySetInnerHTML={{
+  __html:data?.description
+}}></p>
+</div>
+
+    </div>
+    {/* Right-Content */}
+<div className='w-[35%] border border-[#f1f4fe] px-2.5 py-2.5 rounded-[10px] h-80'>
+<div className='flex items-center justify-center gap-2  bg-[#5483fd] mt-3 px-2.5 py-1.25 rounded-[10px] text-white text-xl'>
+<LuBookmark/>
+<button onClick={()=>navigate('/form',{
+  state:{job:data}
+})}>Add To My Applications</button>
+</div>
+<div className='w-full py-2.5'>
+  <h4 className='text-xl font-raleway font-bold'>Job Information</h4>
+  <div className='w-full'>
+<JobInformation
+Icon={FaBriefcase}
+category="Job Type :"
+Title={data?.job_type}
+/>
+
+<JobInformation
+Icon={FaGlobeAmericas}
+category="Location :"
+Title={shortLocation()}
+/>
+<JobInformation
+Icon={FaTag}
+category="Category :"
+Title={data?.category}
+/>
+    
+  </div>
+
+</div>
+
+ </div>
+
+  </div>
+
+</main>
+   </>
+}
+</> 
+  )
+
+}
+
+function JobInformation({Icon,category,Title}){
+  return(
+    <div className='flex items-center gap-2 py-2.5'>
+  <Icon className='text-[#1a2559] text-xl'/>
+  <span className='text-[#222c61] text-xl pl-1'>{category}</span>
+  <span className='text-[#222c61] text-xl'>{Title}</span>
+</div>
+  )
+}
