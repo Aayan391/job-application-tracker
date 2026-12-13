@@ -95,8 +95,8 @@ obj.role.toLowerCase().includes(search.toLowerCase())
         />
     </div>
 </div>
-            <main className='w-full max-w-292.5 flex max-[640px]:flex-col sm:flex-col mt-7.5 justify-center items-center gap-5'>
-                <div className='basis-[20%] max-[640px]:w-[95%] sm:w-[95%]'>
+            <main className='w-full max-w-292.5 flex lg:flex-row  max-[900px]:flex-col  mt-7.5 justify-center items-center gap-5'>
+                <div className='basis-[20%] max-[900px]:w-[95%] '>
                     <select name="" id="" value={selectedStatus} onChange={(e) => { setSelectedStatus(e.target.value); SetCurrentPage(1) }} className='w-full border border-[#ccc] outline-0 py-1.25 px-1.25 rounded-[20px]'>
                         <option value="All Status">All Status</option>
                         <option value="Applied">Applied</option>
@@ -105,7 +105,7 @@ obj.role.toLowerCase().includes(search.toLowerCase())
                         <option value="Rejected">Rejected</option>
                     </select>
                 </div>
-                <div className='basis-[20%] max-[640px]:w-[95%] sm:w-[95%]'>
+                <div className='basis-[20%] max-[900px]:w-[95%] '>
                     <select name="" id="" value={selectedMonth} onChange={(e) => { setSelectedMonth(e.target.value); SetCurrentPage(1) }} className='w-full border border-[#ccc] outline-0 py-1.25 px-1.25 rounded-[20px]'>
                         <option value="All Months">All Months</option>
                         <option value="0">January</option>
@@ -123,14 +123,14 @@ obj.role.toLowerCase().includes(search.toLowerCase())
                     </select>
                 </div>
 
-                <div className='basis-[20%] max-[640px]:w-[95%] sm:w-[95%]'>
+                <div className='basis-[20%] max-[900px]:w-[95%] '>
                     <select name="" id="" value={selectSort} onChange={(e)=>{setSelectSort(e.target.value);SetCurrentPage(1)}} className='w-full border border-[#ccc] outline-0 py-1.25 px-1.25 rounded-[20px]'>
                         <option value="ALL">ALL</option>
                         <option value="Newest">Date(Newest)</option>
                         <option value="Oldest">Date(Oldest)</option>
                     </select>
                 </div>
-                <div className='basis-[25%] max-[640px]:w-[95%] sm:w-[95%]'>
+                <div className='basis-[25%] max-[900px]:w-[95%] '>
                      <Link to='/form'>
                     <button className='w-full flex gap-4 items-center bg-[#2c70fd] py-2.5 text-white justify-center text-2xl px-1.25 rounded-[20px] font-raleway'>
                     <FiPlus />  Add Application

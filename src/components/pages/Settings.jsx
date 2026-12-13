@@ -40,11 +40,11 @@ let handleApperance=(e)=>{
         <>
      
             <main className='w-full py-5'>
-                <h2 className='text-2xl font-bold text-[#404e6f] font-raleway px-11'>Settings</h2>
-                <p className='text-xl font-urbanist px-10'>Manage your profile and app preferences</p>
-                <div className='w-full max-w-292.5 flex justify-center gap-5 py-5'>
+                <h2 className='text-2xl font-bold text-[#404e6f] max-[768px]:text-center font-raleway px-11'>Settings</h2>
+                <p className='text-xl max-[768px]:text-center font-urbanist px-10'>Manage your profile and app preferences</p>
+                <div className='w-full max-w-292.5 flex max-[768px]:flex-col justify-center gap-5 py-5'>
                     {/* left-content */}
-                    <div className='basis-[45%] shadow-[0px_0px_30px_#ccc] px-3 py-3 rounded-[15px]'>
+                    <div className='basis-[45%] max-[768px]:w-[97%] max-[768px]:mx-auto shadow-[0px_0px_30px_#ccc] px-3 py-3 rounded-[15px]'>
                         <h4 className='text-2x font-bold text-[#65768f]'>Profile Information</h4>
                         <form onSubmit={handleSubmit}>
                             <div className='flex gap-3 items-center py-2.5'>
@@ -76,7 +76,7 @@ let handleApperance=(e)=>{
                         </form>
                     </div>
                     {/* preferences */}
-                    <div className='basis-[45%] h-80 shadow-[0px_0px_30px_#ccc] rounded-[15px] px-3 py-3'>
+                    <div className='basis-[45%] max-[768px]:w-[97%] max-[768px]:mx-auto h-80 shadow-[0px_0px_30px_#ccc] rounded-[15px] px-3 py-3'>
                         <h4 className='text-[#435270] text-xl font-bold'>Preferences</h4>
                         <h4 className='text-[#435270] font-semibold py-2'>Notifications</h4>
                         <div className='w-full flex flex-col'>

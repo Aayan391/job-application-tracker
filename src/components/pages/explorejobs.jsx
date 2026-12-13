@@ -120,14 +120,14 @@ let getsaveJobId=async()=>{
   return (
    <>
 <div className='w-full mt-3 bg-[#f0f4fd]'>
-<h2 className='text-3xl font-bold px-3 font-raleway text-[#323f5a]'>Explore Remote Jobs</h2>
-<p className='text-xl  px-3 font-urbanist text-[#9aa6b8]'>Find Your Next Opportunity Save Your Jobs To Your Tracker</p>
-<div className='w-full max-w-330 flex mt-7.5 items-center mx-auto px-3 gap-3'>
-    <div className='basis-[30%] flex items-center gap-3 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
+<h2 className='text-3xl max-[640px]:text-2xl max-[640px]:text-center font-bold px-3 font-raleway text-[#323f5a]'>Explore Remote Jobs</h2>
+<p className='text-xl max-[640px]:text-center px-3 font-urbanist text-[rgb(154,166,184)]'>Find Your Next Opportunity Save Your Jobs To Your Tracker</p>
+<div className='w-full max-w-330 flex max-[900px]:flex-col mt-7.5 items-center mx-auto px-3 gap-3'>
+    <div className='basis-[30%] max-[900px]:w-[95%] flex items-center gap-3 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
          <FaMagnifyingGlass className='text-[#ccc] text-xl'/>
         <input value={searchtext} onChange={(e)=>setsearchtext(e.target.value)} type="text" placeholder='Search by job title or company' className='outline-0 w-full min-w-0'/>
     </div>
-    <div className='basis-[15%]'>
+    <div className='basis-[15%] max-[900px]:w-[95%]'>
     <select name="" id="" value={jobtype} onChange={(e)=>setjobtype(e.target.value)} className='w-full outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
    <option value="">ALL Job Type</option>
    <option value="full_time">fullTime</option>
@@ -137,7 +137,7 @@ let getsaveJobId=async()=>{
 
     </select>
     </div>
-    <div className='basis-[15%]'>
+    <div className='basis-[15%] max-[900px]:w-[95%]'>
         <select name="" id="" value={location} onChange={(e)=>setlocation(e.target.value)} className=' w-full outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
             <option value="">All Locations</option>
             <option value="Worldwide">Worldwide</option>
@@ -147,7 +147,7 @@ let getsaveJobId=async()=>{
     
         </select>
     </div>
-    <div className='basis-[15%]'>
+    <div className='basis-[15%] max-[900px]:w-[95%]'>
         <select name="" id="" value={category} onChange={(e)=>setcategory(e.target.value)} className='outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[10px] w-full'>
             <option value="">All Categories</option>
             <option value="Software Development">Software Development</option>
@@ -162,8 +162,8 @@ let getsaveJobId=async()=>{
           
         </select>
     </div>
-<div className='basis-[15%]'>
-    <select name="" id="" value={sort} onChange={(e)=>setsort(e.target.value)} className='outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
+<div className='basis-[15%] max-[900px]:w-[95%]'>
+    <select name="" id=""  value={sort} onChange={(e)=>setsort(e.target.value)} className='outline-0 max-[900px]:w-full border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
         <option value="Latest">Latest</option>
         <option value="Oldest">Oldest</option>
        </select>
@@ -173,7 +173,7 @@ let getsaveJobId=async()=>{
   <button onClick={applyFilter} className='w-full text-white text-xl'>Apply Filter</button>
 </div>
 </div>
-<main className='w-full justify-center  mx-auto gap-4 max-w-330 flex flex-wrap mt-7.5 py-5'>
+<main className='w-full justify-center  mx-auto gap-4 max-w-330  lg:flex  grid grid-cols-1 sm:grid-cols-2  lg:flex-wrap mt-7.5 py-5'>
   
    {expolrejobs.map((obj,ind)=>{
     return(
@@ -210,7 +210,7 @@ let getsaveJobId=async()=>{
 function ExporeJobs({img,cname,jtype,location,salary,category,id,job,PubDate,isSaved}){
       console.log(id);
     return(
-    <div className='w-[30%] min-w-0 shadow-[0px_0px_30px_#ccc] rounded-[10px] px-4 py-2.5'>
+    <div className='lg:w-[30%] w-[97%] sm:w-[97%] mx-auto min-w-0 shadow-[0px_0px_30px_#ccc] rounded-[10px] px-4 py-2.5'>
         <div className='flex justify-between'>
             <div className='flex items-center gap-2'>
             <img src={img} alt="" className='w-15' /> 

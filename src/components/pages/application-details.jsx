@@ -46,15 +46,15 @@ let navigate=useNavigate();
 <Link to={`/explore-jobs`}><button>Back To Jobs</button></Link> 
   </div>
   {/* main-content */}
-  <div className='w-full max-w-330 justify-center mx-auto flex gap-3 mt-3 px-2.5 py-3'>
+  <div className='w-full max-w-330 justify-center mx-auto flex max-[900px]:flex-col gap-3 mt-3 px-2.5 py-3'>
     {/* left-content */}
-    <div className='w-[60%] border border-[#f1f4fe] px-3 py-3 rounded-[10px]'>
-      <div className='flex items-center gap-3'>
+    <div className='w-[60%] max-[900px]:w-[95%] max-[900px]:mx-auto border border-[#f1f4fe] px-3 py-3 rounded-[10px]'>
+      <div className='flex max-[640px]:flex-col max-[640px]:justify-center items-center gap-3'>
 <img src={data.company_logo} alt="" className='w-40'/>
 <div>
-<h3 className='text-2xl font-bold font-raleway text-[#010935]'>{data.company_name}</h3>
-<h2 className='text-xl font-urbanist py-2.5 text-[#010935]'>{data.title}</h2>
-<div className='flex items-center gap-3'>
+<h3 className='text-2xl font-bold font-raleway max-[640px]:text-center text-[#010935]'>{data.company_name}</h3>
+<h2 className='text-xl font-urbanist py-2.5 max-[640px]:text-center text-[#010935]'>{data.title}</h2>
+<div className='flex max-[640px]:flex-col items-center gap-3'>
   <div className='flex items-center gap-2 text-[#1e3aba] bg-[#dae9fc] px-2.5 py-1 rounded-[10px] '>
     <FaBriefcase/>
     <span>{data.job_type}</span>
@@ -72,7 +72,7 @@ let navigate=useNavigate();
   
 
 </div>
-<div className='flex items-center gap-3 py-2.5 font-urbanist'>
+<div className='flex max-[640px]:flex-col items-center gap-3 py-2.5 font-urbanist'>
   <div>
     <span className='text-xl text-[#010935]'>{data.salary}</span>
   </div>
@@ -87,7 +87,7 @@ let navigate=useNavigate();
 </div>
 {/* Descrition */}
 <div>
-<div className='flex items-center gap-2 text-xl py-2.5 font-bold text-[#04103e] font-raleway'>
+<div className='flex items-center gap-2 max-[640px]:justify-center text-xl py-2.5 font-bold text-[#04103e] font-raleway'>
   <FaFileLines />
   <span>Job Description</span>
 </div>
@@ -98,8 +98,8 @@ let navigate=useNavigate();
 
     </div>
     {/* Right-Content */}
-<div className='w-[35%] border border-[#f1f4fe] px-2.5 py-2.5 rounded-[10px] h-80'>
-<div className='flex items-center justify-center gap-2  bg-[#5483fd] mt-3 px-2.5 py-1.25 rounded-[10px] text-white text-xl'>
+<div className='w-[35%] max-[900px]:w-[95%] max-[900px]:mx-auto border border-[#f1f4fe] px-2.5 py-2.5 rounded-[10px] h-80'>
+<div className='flex items-center justify-center gap-2  bg-[#5483fd] mt-3 px-2.5 py-1.25 rounded-[10px] text-white max-[640px]:text-[15px] text-xl'>
 {isSaved? <MdOutlineBookmark/>
 
 :<LuBookmark/>
@@ -118,7 +118,7 @@ let navigate=useNavigate();
   }}>{isSaved? "Remove from Application":"Add To My Applications"}</button>
 </div>
 <div className='w-full py-2.5'>
-  <h4 className='text-xl font-raleway font-bold'>Job Information</h4>
+  <h4 className='text-xl font-raleway font-bold max-[640px]:text-center'>Job Information</h4>
   <div className='w-full'>
 <JobInformation
 Icon={FaBriefcase}
@@ -155,10 +155,10 @@ Title={data?.category}
 
 function JobInformation({Icon,category,Title}){
   return(
-    <div className='flex items-center gap-2 py-2.5'>
-  <Icon className='text-[#1a2559] text-xl'/>
-  <span className='text-[#222c61] text-xl pl-1'>{category}</span>
-  <span className='text-[#222c61] text-xl'>{Title}</span>
+    <div className='flex max-[640px]:grid max-[640px]:grid-cols-1   items-center gap-2 py-2.5'>
+  <Icon className='text-[#1a2559] text-xl max-[640px]:mx-auto '/>
+  <span className='text-[#222c61] text-xl max-[640px]:mx-auto pl-1'>{category}</span>
+  <span className='text-[#222c61] text-xl max-[640px]:mx-auto '>{Title}</span>
 </div>
   )
 }

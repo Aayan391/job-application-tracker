@@ -120,7 +120,7 @@ navigate('/applications')
   return (
   <>
   <div className='w-full max-w-270 shadow-[0px_0px_30px_#ccc] mx-auto '>
-  <h2 className='text-3xl font-bold pl-3 py-4 text-[#202f56]'>{editId?"Edit Applications":"Add New Applications"}</h2>
+  <h2 className='text-3xl max-[640px]:text-xl font-bold pl-3 py-4 text-[#202f56]'>{editId?"Edit Applications":"Add New Applications"}</h2>
   <div className='px-3 py-3'>
     <label htmlFor="" className='py-2.5 text-gray-900'>Company Name <span>*</span></label>
     <input type="text" value={company} onChange={(e)=>setCompany(e.target.value)} className='w-full outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[5px] placeholder="eg.Google" '/>
@@ -129,7 +129,7 @@ navigate('/applications')
     <label htmlFor="" className='py-2.5 text-gray-900'>Job Role <span>*</span></label>
     <input type="text" value={role} onChange={(e)=>setRole(e.target.value)}  className='w-full outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[5px] placeholder="eg.Software-Engineer" '/>
   </div>
-  <div className='flex w-full gap-7.5 py-3 px-3 '>
+  <div className='flex max-[640px]:flex-col w-full gap-7.5 py-3 px-3 '>
     <div className='basis-[45%] '>
     <label htmlFor="" className='py-2.5 text-gray-900'>Salary Range</label>
     <div>
@@ -149,7 +149,7 @@ navigate('/applications')
     </div>
   </div>
   </div>
-  <div className='flex w-full gap-7.5 mx-auto px-3 py-3'>
+  <div className='flex max-[640px]:flex-col w-full gap-7.5 mx-auto px-3 py-3'>
     <div className='basis-[45%] '>
  <label htmlFor="" className='py-2.5 text-gray-900'>Applied Date<span>*</span> </label>
  <div>

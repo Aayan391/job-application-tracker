@@ -14,7 +14,7 @@ import { Outlet } from 'react-router'
 import Applicationdetails from './components/pages/application-details'
 import Settings from './components/pages/Settings'
 import Mobilesidebar from './components/common/Mobilesidebar'
-
+import NotFound from './components/pages/NotFound'
 
 function App() {
   const [open,setopen]=useState(false)
@@ -34,6 +34,7 @@ function App() {
   <Route path='/explore-jobs' element={<Explorejobs/>}></Route>
   <Route path='/explore-jobs/:id' element={<Applicationdetails/>}></Route>
  <Route path='/settings' element={<Settings/>} ></Route>
+ <Route path='*' element={<NotFound/>}></Route>
   
 </Route> 
     </Routes>
