@@ -1,8 +1,11 @@
-import React, { useState,useEffect } from 'react'
+import React, { useState,useEffect,useContext } from 'react'
 import axios from 'axios'
 import { useNavigate,useLocation } from 'react-router'
 import supabase from '../../supabaseClient'
+import { profileContext } from '../../Context/Profileprovider'
 export default function Form() {
+let {addNotification,preferences}=useContext(profileContext)
+
 let [company,setCompany]=useState('')
 let [role ,setRole]=useState('')
 let [salary,setSalary]=useState('')
@@ -71,7 +74,8 @@ salary,
 status,
 appliedDate,
 notes,
-logo:`https://www.google.com/s2/favicons?domain=${company}.com&sz=128`
+logo:`https://www.google.com/s2/favicons?domain=${company}.com&sz=128`,
+...(job&&{remotiveJobId:job.id})
 }
 
 
@@ -92,6 +96,13 @@ if (editId) {
 if (response.error) {
     console.log("error", response.error)
     return
+}
+
+if(!editId&&preferences.notification.jobUpdates){
+  addNotification(
+    `${newApplication.company} application added sucessfully`,
+    "application"
+  )
 }
 
 navigate('/applications')

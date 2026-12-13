@@ -12,18 +12,20 @@ import Form from './components/pages/form'
 import Explorejobs from './components/pages/explorejobs'
 import { Outlet } from 'react-router'
 import Applicationdetails from './components/pages/application-details'
+import Settings from './components/pages/Settings'
+import Mobilesidebar from './components/common/Mobilesidebar'
 
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  const [open,setopen]=useState(false)
   return (
     <>
     <BrowserRouter>
     <div className='flex min-h-screen items-stretch'>
  <Sidebar/> 
+ <Mobilesidebar open={open} setopen={setopen}/>
    <div className='flex flex-col w-full'>
-   <Navbar/> 
+   <Navbar open={open} setopen={setopen} /> 
    <Routes>
    <Route element={<Outlet/>}>
   <Route path="/" element={<Dashboard/>}></Route>
@@ -31,6 +33,7 @@ function App() {
   <Route path='/form' element={<Form/>}></Route>
   <Route path='/explore-jobs' element={<Explorejobs/>}></Route>
   <Route path='/explore-jobs/:id' element={<Applicationdetails/>}></Route>
+ <Route path='/settings' element={<Settings/>} ></Route>
   
 </Route> 
     </Routes>

@@ -1,6 +1,7 @@
 import React, {useState ,useEffect } from 'react'
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { LuBookmark } from "react-icons/lu";
+import { MdOutlineBookmark } from "react-icons/md";
 import { FaBriefcase } from "react-icons/fa";
 import { FaGlobeAmericas } from "react-icons/fa";
 import { FaCode } from "react-icons/fa";
@@ -9,6 +10,7 @@ import { FaCalendarAlt } from "react-icons/fa";
 import { FaArrowRight } from "react-icons/fa6";
 import axios from 'axios';
 import { Link} from 'react-router';
+import supabase from '../../supabaseClient';
 
 function shortLocation(location){
     if(!location) return "Worldwide"
@@ -27,6 +29,7 @@ let [jobtype,setjobtype]=useState('')
 let [location,setlocation]=useState('')
 let [category,setcategory]=useState('')
 let [sort,setsort]=useState('Latest')
+let [savejob,setsavejob]=useState([])
 let getJobs=async()=>{
     let apiRes=await axios.get(`https://remotive.com/api/remote-jobs`)
     let {data}=apiRes
@@ -92,10 +95,26 @@ filterdjobs.sort((a,b)=>{
 
 useEffect(()=>{
 getJobs();
+getsaveJobId();
 
 
 },[])
+ 
+let getsaveJobId=async()=>{
+    const {data,error}=await supabase
+    .from('applications')
+    .select('remotiveJobId')
 
+    if(error){
+        console.log(error);
+        return
+        
+    }
+
+    let ids=data.map((item)=>item.remotiveJobId)
+    setsavejob(ids)
+
+}
 
 
   return (
@@ -154,7 +173,7 @@ getJobs();
   <button onClick={applyFilter} className='w-full text-white text-xl'>Apply Filter</button>
 </div>
 </div>
-<main className='w-full justify-center  mx-auto gap-4 max-w-330 flex flex-wrap mt-7.5'>
+<main className='w-full justify-center  mx-auto gap-4 max-w-330 flex flex-wrap mt-7.5 py-5'>
   
    {expolrejobs.map((obj,ind)=>{
     return(
@@ -167,6 +186,7 @@ getJobs();
   location={obj.candidate_required_location}
   salary={obj.salary}
   category={obj.category}
+  isSaved={savejob.includes(obj.id)}
   PubDate={new Date(obj.publication_date).toLocaleDateString("en-GB")}
   />
     )
@@ -187,7 +207,7 @@ getJobs();
 }
 
 
-function ExporeJobs({img,cname,jtype,location,salary,category,id,job,PubDate}){
+function ExporeJobs({img,cname,jtype,location,salary,category,id,job,PubDate,isSaved}){
       console.log(id);
     return(
     <div className='w-[30%] min-w-0 shadow-[0px_0px_30px_#ccc] rounded-[10px] px-4 py-2.5'>
@@ -205,7 +225,11 @@ function ExporeJobs({img,cname,jtype,location,salary,category,id,job,PubDate}){
             </div>
             </div>
                <div>
-<LuBookmark className='text-2xl'/>
+                {
+isSaved?( <MdOutlineBookmark className='text-2xl text-blue-600'/>
+):
+(<LuBookmark className='text-2xl'/>
+)}
                 </div>
         </div>
          <h4 className='py-2.5  font-semibold'>{category}</h4>
@@ -232,7 +256,7 @@ function ExporeJobs({img,cname,jtype,location,salary,category,id,job,PubDate}){
             </div>
             <div className='flex items-center gap-2 bg-[#edf3fd] border border-[#92b9fb] text-[#1d5cfa] px-2.5 py-1.25 rounded-[10px]'>
   <Link to={`/explore-jobs/${id}`}
-  state={{job:job}}
+  state={{job:job,isSaved:isSaved}}
   ><button className='text-[#1d5cfa] font-bold'>View Details</button></Link>
 <FaArrowRight/>
             </div>

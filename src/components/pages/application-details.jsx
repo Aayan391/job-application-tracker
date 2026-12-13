@@ -11,6 +11,7 @@ import { LuBookmark } from "react-icons/lu";
 import { FaTag } from "react-icons/fa";
 import { Link, useNavigate } from 'react-router';
 import { useParams } from 'react-router';
+import { MdOutlineBookmark } from "react-icons/md";
 import axios from 'axios';
 import { useLocation } from 'react-router';
 
@@ -24,6 +25,8 @@ export default function Applicationdetails() {
   let location=useLocation()
 let data=location.state?.job
 let joblocation=data?.candidate_required_location
+
+let isSaved=location.state?.isSaved??false
 
 function shortLocation(){
   if(!joblocation) return "Worldwide"
@@ -65,7 +68,7 @@ let navigate=useNavigate();
     <FaCode/>
     <span>{data.category}</span>
   </div>
-  
+
   
 
 </div>
@@ -75,7 +78,8 @@ let navigate=useNavigate();
   </div>
   <div className='flex items-center gap-2 text-[#474f7a]'>
 <FaCalendarAlt className='text-xl' />
-<span className='text-xl'>Posted 2 Days Ago</span> 
+<span className='text-xl'>{new Date(data.publication_date).toLocaleDateString("en-GB")}
+</span> 
   </div>
 
 </div>
@@ -96,10 +100,22 @@ let navigate=useNavigate();
     {/* Right-Content */}
 <div className='w-[35%] border border-[#f1f4fe] px-2.5 py-2.5 rounded-[10px] h-80'>
 <div className='flex items-center justify-center gap-2  bg-[#5483fd] mt-3 px-2.5 py-1.25 rounded-[10px] text-white text-xl'>
-<LuBookmark/>
-<button onClick={()=>navigate('/form',{
-  state:{job:data}
-})}>Add To My Applications</button>
+{isSaved? <MdOutlineBookmark/>
+
+:<LuBookmark/>
+}
+
+
+<button onClick={()=>  
+{
+  if(isSaved){
+    navigate('/applications')
+  }else{
+    navigate('/form',{
+      state: {job:data}
+    })
+  }
+  }}>{isSaved? "Remove from Application":"Add To My Applications"}</button>
 </div>
 <div className='w-full py-2.5'>
   <h4 className='text-xl font-raleway font-bold'>Job Information</h4>
