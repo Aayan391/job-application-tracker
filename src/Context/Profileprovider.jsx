@@ -1,6 +1,7 @@
 import React, { createContext, useEffect, useState } from 'react'
 export let profileContext=createContext()
 export default function Profileprovider({children}) {
+
 let [search,setsearch]=useState('')  
 let [profile,setprofile]=useState(
   localStorage.getItem("PROFILE")
@@ -37,6 +38,9 @@ let [notification,setnotification]=useState(
   :[]
 
 )
+
+
+
 let addNotification=(message,type)=>{
 let newNotification={
   id:Date.now(),
@@ -51,6 +55,7 @@ setnotification((prev)=>[...prev,newNotification])
 
 
 
+
 let obj={
   profile,
   setprofile,
@@ -61,6 +66,7 @@ let obj={
   addNotification,
   search,
   setsearch
+ 
 }
 
 useEffect(()=>{

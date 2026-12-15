@@ -5,7 +5,6 @@ import { MdOutlineBookmark } from "react-icons/md";
 import { FaBriefcase } from "react-icons/fa";
 import { FaGlobeAmericas } from "react-icons/fa";
 import { FaCode } from "react-icons/fa";
-import img1 from "../../assets/images/Microsoft Four-Colour Window Logo.png"
 import { FaCalendarAlt } from "react-icons/fa";
 import { FaArrowRight } from "react-icons/fa6";
 import axios from 'axios';
@@ -119,16 +118,16 @@ let getsaveJobId=async()=>{
 
   return (
    <>
-<div className='w-full mt-3 bg-[#f0f4fd]'>
-<h2 className='text-3xl max-[640px]:text-2xl max-[640px]:text-center font-bold px-3 font-raleway text-[#323f5a]'>Explore Remote Jobs</h2>
-<p className='text-xl max-[640px]:text-center px-3 font-urbanist text-[rgb(154,166,184)]'>Find Your Next Opportunity Save Your Jobs To Your Tracker</p>
+<div className='w-full mt-3 dark:bg-gray-900  bg-[#f0f4fd]'>
+<h2 className='text-3xl max-[640px]:text-2xl max-[640px]:text-center font-bold px-3 font-raleway dark:text-white text-[#323f5a]'>Explore Remote Jobs</h2>
+<p className='text-xl max-[640px]:text-center px-3 font-urbanist text-[rgb(154,166,184)] dark:text-white'>Find Your Next Opportunity Save Your Jobs To Your Tracker</p>
 <div className='w-full max-w-330 flex max-[900px]:flex-col mt-7.5 items-center mx-auto px-3 gap-3'>
-    <div className='basis-[30%] max-[900px]:w-[95%] flex items-center gap-3 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
+    <div className='basis-[30%] max-[900px]:w-[95%]  flex items-center gap-3 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
          <FaMagnifyingGlass className='text-[#ccc] text-xl'/>
-        <input value={searchtext} onChange={(e)=>setsearchtext(e.target.value)} type="text" placeholder='Search by job title or company' className='outline-0 w-full min-w-0'/>
+        <input value={searchtext} onChange={(e)=>setsearchtext(e.target.value)} type="text"  placeholder='Search by job title or company' className='outline-0 dark:placeholder:text-white dark:text-white w-full min-w-0'/>
     </div>
     <div className='basis-[15%] max-[900px]:w-[95%]'>
-    <select name="" id="" value={jobtype} onChange={(e)=>setjobtype(e.target.value)} className='w-full outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
+    <select name="" id="" value={jobtype} onChange={(e)=>setjobtype(e.target.value)} className='w-full dark:text-white outline-0 border border-[#ccc] dark:bg-gray-900 px-2.5 py-1.25 rounded-[10px]'>
    <option value="">ALL Job Type</option>
    <option value="full_time">fullTime</option>
    <option value="part_time">partTime</option>
@@ -138,7 +137,7 @@ let getsaveJobId=async()=>{
     </select>
     </div>
     <div className='basis-[15%] max-[900px]:w-[95%]'>
-        <select name="" id="" value={location} onChange={(e)=>setlocation(e.target.value)} className=' w-full outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
+        <select name="" id="" value={location} onChange={(e)=>setlocation(e.target.value)} className=' w-full dark:text-white outline-0 border border-[#ccc] dark:bg-gray-900 px-2.5 py-1.25 rounded-[10px]'>
             <option value="">All Locations</option>
             <option value="Worldwide">Worldwide</option>
             <option value="USA">USA</option>
@@ -148,7 +147,7 @@ let getsaveJobId=async()=>{
         </select>
     </div>
     <div className='basis-[15%] max-[900px]:w-[95%]'>
-        <select name="" id="" value={category} onChange={(e)=>setcategory(e.target.value)} className='outline-0 border border-[#ccc] px-2.5 py-1.25 rounded-[10px] w-full'>
+        <select name="" id="" value={category} onChange={(e)=>setcategory(e.target.value)} className='outline-0 dark:text-white border border-[#ccc] dark:bg-gray-900 px-2.5 py-1.25 rounded-[10px] w-full'>
             <option value="">All Categories</option>
             <option value="Software Development">Software Development</option>
             <option value="Marketing">Marketing</option>
@@ -163,7 +162,7 @@ let getsaveJobId=async()=>{
         </select>
     </div>
 <div className='basis-[15%] max-[900px]:w-[95%]'>
-    <select name="" id=""  value={sort} onChange={(e)=>setsort(e.target.value)} className='outline-0 max-[900px]:w-full border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
+    <select name="" id=""  value={sort} onChange={(e)=>setsort(e.target.value)} className='outline-0 dark:text-white dark:bg-gray-900 max-[900px]:w-full border border-[#ccc] px-2.5 py-1.25 rounded-[10px]'>
         <option value="Latest">Latest</option>
         <option value="Oldest">Oldest</option>
        </select>
@@ -208,9 +207,9 @@ let getsaveJobId=async()=>{
 
 
 function ExporeJobs({img,cname,jtype,location,salary,category,id,job,PubDate,isSaved}){
-      console.log(id);
+      
     return(
-    <div className='lg:w-[30%] w-[97%] sm:w-[97%] mx-auto min-w-0 shadow-[0px_0px_30px_#ccc] rounded-[10px] px-4 py-2.5'>
+    <div className='lg:w-[30%] w-[97%] dark:bg-white sm:w-[97%] mx-auto min-w-0 shadow-[0px_0px_30px_#ccc] rounded-[10px] px-4 py-2.5'>
         <div className='flex justify-between'>
             <div className='flex items-center gap-2'>
             <img src={img} alt="" className='w-15' /> 
@@ -218,7 +217,7 @@ function ExporeJobs({img,cname,jtype,location,salary,category,id,job,PubDate,isS
                 <h4 className='text-xl font-bold py-1.25'>{cname}</h4>
                 <div className='flex items-center gap-2'>
                 <p>{jtype}</p>
-                <span className='w-2 h-2 bg-[#223467] inline-block rounded-full'></span>
+                <span className='w-2 h-2 bg-[#223467] inline-block rounded-full dark:text-white'></span>
                 <p>{shortLocation(location)}</p>
                 </div>
  
@@ -248,10 +247,10 @@ isSaved?( <MdOutlineBookmark className='text-2xl text-blue-600'/>
             </div>
 
          </div>
-         <p className='py-2.5 text-xl text-[#050b32] font-semibold'>{salary}</p>
+         <p className='py-2.5 text-xl text-[#050b32] font-semibold '>{salary}</p>
          <div className='flex items-center gap-2 justify-between'>
             <div className='flex  gap-2 flex-1 min-w-0'>
-<FaCalendarAlt className='text-[#152563] text-2xl'/>
+<FaCalendarAlt className='text-[#152563] text-2xl '/>
 <span className='text-[#1e285f] font-semibold'>{PubDate}</span>
             </div>
             <div className='flex items-center gap-2 bg-[#edf3fd] border border-[#92b9fb] text-[#1d5cfa] px-2.5 py-1.25 rounded-[10px]'>

@@ -15,11 +15,18 @@ import Applicationdetails from './components/pages/application-details'
 import Settings from './components/pages/Settings'
 import Mobilesidebar from './components/common/Mobilesidebar'
 import NotFound from './components/pages/NotFound'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
   const [open,setopen]=useState(false)
   return (
     <>
+        <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        theme="colored"
+      />
     <BrowserRouter>
     <div className='flex min-h-screen items-stretch'>
  <Sidebar/> 

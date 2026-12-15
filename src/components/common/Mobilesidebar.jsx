@@ -30,19 +30,19 @@ export default function Mobilesidebar({open,setopen}) {
     <div className="text-white flex flex-col gap-4 px-2.5 py-2.5">
     <div className="flex items-center gap-2">
 <FaHouse />
-<Link to="/">Dashboard</Link>
+<Link to="/" onClick={()=>setopen(false)}>Dashboard</Link>
     </div>
       <div className="flex items-center gap-2">
 <FaFileLines />
-<Link to='/applications'>Applications</Link>
+<Link to='/applications' onClick={()=>setopen(false)}>Applications</Link>
     </div>
       <div className="flex items-center gap-2">
 <MdOutlineTravelExplore />
-<Link to='/explore-jobs'>Explore Jobs</Link>
+<Link to='/explore-jobs' onClick={()=>setopen(false)}>Explore Jobs</Link>
     </div>
       <div className="flex items-center gap-2">
 <GoGear />
-<Link to='/settings'>Settings</Link>
+<Link to='/settings' onClick={()=>setopen(false)}>Settings</Link>
     </div>
 </div>
 

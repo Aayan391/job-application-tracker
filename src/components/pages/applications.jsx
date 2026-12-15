@@ -4,22 +4,27 @@ import { FaMagnifyingGlass } from "react-icons/fa6";
 import { FiPlus } from "react-icons/fi";
 import { FaEdit } from "react-icons/fa";
 import { RiDeleteBin6Fill } from "react-icons/ri";
-import img1 from "../../assets/images/Colourful Google G Logo.png"
-import axios from 'axios';
+
 import { useState, useEffect } from 'react';
 import { BsArrowLeftCircleFill } from "react-icons/bs";
 import { BsArrowRightCircleFill } from "react-icons/bs";
 import supabase from '../../supabaseClient'
 import { Link,useLocation,useNavigate } from 'react-router';
 import { profileContext } from '../../Context/Profileprovider';
+import { toast } from 'react-toastify';
 export default function Applications() {
   let {search,setsearch}=useContext(profileContext)
+
+  
     let [content, setContent] = useState([])
     const [CurrentPage, SetCurrentPage] = useState(1)
     const [selectedStatus, setSelectedStatus] = useState("All Status")
     const [selectedMonth, setSelectedMonth] = useState("All Months")
     const [selectSort,setSelectSort]=useState("ALL")
    let appContent = async () => {
+    
+
+  
     const { data, error } = await supabase
         .from('applications')
         .select('*')
@@ -30,6 +35,7 @@ export default function Applications() {
     }
 
     setContent(data)
+
 }
     useEffect(() => {
         appContent()
@@ -83,7 +89,8 @@ obj.role.toLowerCase().includes(search.toLowerCase())
 
     return (
         <>
-        <div className='w-full max-w-292.5 mx-auto mt-3 px-3 lg:hidden'>
+        <div className='dark:bg-gray-900'>
+        <div className='w-full  max-w-292.5 mx-auto mt-3 px-3 lg:hidden'>
     <div className='flex items-center gap-3 border border-[#ccc] rounded-full px-4 py-3 bg-white'>
         <FaMagnifyingGlass className='text-gray-400' />
         <input
@@ -97,7 +104,7 @@ obj.role.toLowerCase().includes(search.toLowerCase())
 </div>
             <main className='w-full max-w-292.5 flex lg:flex-row  max-[900px]:flex-col  mt-7.5 justify-center items-center gap-5'>
                 <div className='basis-[20%] max-[900px]:w-[95%] '>
-                    <select name="" id="" value={selectedStatus} onChange={(e) => { setSelectedStatus(e.target.value); SetCurrentPage(1) }} className='w-full border border-[#ccc] outline-0 py-1.25 px-1.25 rounded-[20px]'>
+                    <select name="" id="" value={selectedStatus} onChange={(e) => { setSelectedStatus(e.target.value); SetCurrentPage(1) }} className='w-full border border-[#ccc] dark:bg-gray-900 dark:text-white outline-0 py-1.25 px-1.25 rounded-[20px]'>
                         <option value="All Status">All Status</option>
                         <option value="Applied">Applied</option>
                         <option value="Interview">Interview</option>
@@ -106,7 +113,7 @@ obj.role.toLowerCase().includes(search.toLowerCase())
                     </select>
                 </div>
                 <div className='basis-[20%] max-[900px]:w-[95%] '>
-                    <select name="" id="" value={selectedMonth} onChange={(e) => { setSelectedMonth(e.target.value); SetCurrentPage(1) }} className='w-full border border-[#ccc] outline-0 py-1.25 px-1.25 rounded-[20px]'>
+                    <select name="" id="" value={selectedMonth} onChange={(e) => { setSelectedMonth(e.target.value); SetCurrentPage(1) }} className='w-full border  border-[#ccc] dark:bg-gray-900 dark:text-white outline-0 py-1.25 px-1.25 rounded-[20px]'>
                         <option value="All Months">All Months</option>
                         <option value="0">January</option>
                         <option value="1">February</option>
@@ -124,7 +131,7 @@ obj.role.toLowerCase().includes(search.toLowerCase())
                 </div>
 
                 <div className='basis-[20%] max-[900px]:w-[95%] '>
-                    <select name="" id="" value={selectSort} onChange={(e)=>{setSelectSort(e.target.value);SetCurrentPage(1)}} className='w-full border border-[#ccc] outline-0 py-1.25 px-1.25 rounded-[20px]'>
+                    <select name="" id="" value={selectSort} onChange={(e)=>{setSelectSort(e.target.value);SetCurrentPage(1)}} className='w-full border border-[#ccc] dark:bg-gray-900 dark:text-white outline-0 py-1.25 px-1.25 rounded-[20px]'>
                         <option value="ALL">ALL</option>
                         <option value="Newest">Date(Newest)</option>
                         <option value="Oldest">Date(Oldest)</option>
@@ -138,11 +145,11 @@ obj.role.toLowerCase().includes(search.toLowerCase())
                     </Link>   
                 </div>
             </main>
-            <section className='w-full overflow-x-auto mt-5'>
+            <section className='w-full  overflow-x-auto mt-5'>
                 <table className='w-full  mx-auto border-collapse'>
                     <thead>
-                        <tr className='bg-[#f7f9fb] text-[#1b2639] text-left'>
-                            <th className='px-4 py-4 sticky left-0 bg-white'>Company</th>
+                        <tr className='bg-[#f7f9fb] dark:bg-gray-900 text-[#1b2639] dark:text-white text-left'>
+                            <th className='px-4 py-4 sticky left-0 bg-white dark:bg-gray-900 dark:text-white'>Company</th>
                             <th className='px-4 py-4' >Role</th>
                             <th className='px-4 py-4' >Status</th>
                             <th className='px-4 py-4'>Applied Date</th>
@@ -152,7 +159,7 @@ obj.role.toLowerCase().includes(search.toLowerCase())
                     <tbody>
                        { visibleApplications.length===0
                        ? (<tr>
-                        <td colSpan="5" className='text-center py-3 text-3xl'>No Application Found</td>
+                        <td colSpan="5" className='text-center py-3 text-3xl dark:text-white'>No Application Found</td>
                        </tr>
                        )
                        :visibleApplications.map((obj, ind) => {
@@ -202,7 +209,7 @@ obj.role.toLowerCase().includes(search.toLowerCase())
                 <button disabled={CurrentPage === totalPages || totalPages === 0} onClick={() => SetCurrentPage(CurrentPage + 1)} className='text-gray-400'><BsArrowRightCircleFill /></button>
             </div>
 
-
+</div>
         </>
     )
 }
@@ -214,6 +221,12 @@ const navigate=useNavigate()
 const location=useLocation()
 
 let deleteComponent = async () => {
+const confirmDelete=window.confirm(
+       "Are you sure you want to delete this application?"
+
+)
+
+if(!confirmDelete) return;
     try {
         const { error } = await supabase
             .from('applications')
@@ -222,10 +235,12 @@ let deleteComponent = async () => {
 
         if (error) {
             console.log("Error:", error)
+            toast.error("Failed to delete application!")
             return
         }
 
          onDeleted()
+         toast.success("Application deleted successfully")
 
     } catch (error) {
         console.log("error", error)
@@ -244,19 +259,19 @@ let deleteComponent = async () => {
 
     return (
         <tr>
-            <td className='flex gap-3 px-4 py-4 sticky left-0 bg-white max-[640px]:px-8'>
+            <td className='flex gap-3 px-4 py-4 sticky left-0 bg-white dark:bg-gray-900 dark:text-white max-[640px]:px-8'>
                 <img src={image} alt="" className='w-8' />
                 <h4>{cName}</h4>
             </td>
 
-            <td className='px-4 py-4'>
+            <td className='px-4 py-4 dark:text-white'>
                 <h4>{role}</h4>
 
             </td>
             <td className='py-4'>
                 <button className={`${statusStyle[status]} px-4  py-1.25 rounded-[20px]`}>{status}</button>
             </td>
-            <td className='px-4 py-4'>
+            <td className='px-4 py-4 dark:text-white'>
                 <span>{appDate}</span>
             </td>
             <td className='flex gap-4 px-4 py-4'>

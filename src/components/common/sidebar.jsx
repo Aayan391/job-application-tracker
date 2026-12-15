@@ -6,7 +6,6 @@ import { GoGear } from "react-icons/go";
 import { FaRegCircleUser } from "react-icons/fa6";
 import { Link } from "react-router";
 import { profileContext } from "../../Context/Profileprovider";
-import React, { useState } from "react";
 import { useContext } from "react";
 
 function Sidebar(){

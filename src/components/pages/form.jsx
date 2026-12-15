@@ -1,8 +1,9 @@
 import React, { useState,useEffect,useContext } from 'react'
-import axios from 'axios'
+
 import { useNavigate,useLocation } from 'react-router'
 import supabase from '../../supabaseClient'
 import { profileContext } from '../../Context/Profileprovider'
+import { toast } from 'react-toastify'
 export default function Form() {
 let {addNotification,preferences}=useContext(profileContext)
 
@@ -97,6 +98,12 @@ if (response.error) {
     console.log("error", response.error)
     return
 }
+if(editId){
+  toast.success("Application updated successfully!")
+}else{
+  toast.success("Application added successfully!")
+}
+
 
 if(!editId&&preferences.notification.jobUpdates){
   addNotification(
@@ -163,7 +170,7 @@ navigate('/applications')
 </div>
 <div className='flex w-full justify-between px-3 py-3'>
     <button type='button' className='w-[40%] bg-[#f0f3f8] text-[#3f4e70] px-1.25 py-2.5 rounded-[5px] font-bold' onClick={()=>navigate('/applications')}  >Cancel</button>
-    <button onClick={handleSubmit} type='button' className='bg-[#2b70fc] w-[50%] text-white rounded-[5px] font-bold px-1.25 py-2.5'>Save</button>
+    <button onClick={handleSubmit} type='button' className='bg-[#2b70fc] w-[50%] text-white rounded-[5px] font-bold px-1.25 py-2.5'>{editId?"Update":"Save"}</button>
 </div>
     </div>
   </div>

@@ -1,9 +1,4 @@
-import img1 from "../../assets/images/Colourful Google G Logo.png"
-import img2 from "../../assets/images/Microsoft Four-Colour Window Logo.png"
-import img3 from "../../assets/images/Amazon Logo with Orange Smile Arrow.png"
-import img4 from "../../assets/images/Meta Infinity Logo in Blue Gradient.png"
-import img5 from "../../assets/images/Spotify Green Logo on Transparency.png"
-import img6 from "../../assets/images/Minimalist Netflix N Emblem.png"
+
 import { IoIosArrowDropdownCircle } from "react-icons/io";
 import { useState,useEffect } from "react"
 import { Link } from "react-router"
@@ -13,6 +8,9 @@ function Dashboard() {
 const [Application,SetApplication]=useState([])
 useEffect(() => {
     const getApplications = async () => {
+     
+
+    
         const { data, error } = await supabase
             .from('applications')
             .select('*')
@@ -23,10 +21,28 @@ useEffect(() => {
         }
 
         SetApplication(data)
+          
     }
 
     getApplications()
 }, [])
+
+let total=Application.length
+  let applied = Application.filter(app => app.status === "Applied").length
+  let interview = Application.filter(app => app.status === "Interview").length
+  let offer = Application.filter(app => app.status === "Offer").length
+  let rejected = Application.filter(app => app.status === "Rejected").length
+  let underReview = Application.filter(app => app.status === "Under Review").length
+
+  let appliedPercent = total ? applied / total * 100 : 0
+  let interviewPercent = total ? interview / total * 100 : 0
+  let offerPercent = total ? offer / total * 100 : 0
+  let rejectedPercent = total ? rejected / total * 100 : 0
+  let underReviewPercent = total ? underReview / total * 100 : 0
+
+  let interviewEnd = appliedPercent + interviewPercent
+  let offerEnd = interviewEnd + offerPercent
+  let rejectedEnd = offerEnd + rejectedPercent
 
     return (
         <>
@@ -87,7 +103,17 @@ useEffect(() => {
                     <div className="shadow-[0px_0px_30px_#ccc] basis-[40%]   h-70 transition duration-300 hover:-translate-y-1.75  dark:bg-white rounded-[20px]">
                         <h2 className="py-2.5 px-2.5 text-[#3e4c6a] text-2xl font-bold font-raleway max-[640px]:text-center sm:text-center">Application Status</h2>
                         <div className="flex max-[640px]:flex-col  items-center gap-10 px-3 py-4">
-                            <div className="w-50 h-50 rounded-full  flex  items-center justify-center bg-[conic-gradient(#3b82f6_0%_42%,#22c55e_42%_75%,#fbbf24_75%_92%,#ef4444_92%_100%)]">
+                            <div className="w-50 h-50 rounded-full  flex  items-center justify-center"   style={{
+    background: total === 0
+      ? "#e5e7eb"
+      : `conic-gradient(
+          #3b82f6 0% ${appliedPercent}%,
+          #22c55e ${appliedPercent}% ${interviewEnd}%,
+          #fbbf24 ${interviewEnd}% ${offerEnd}%,
+          #ef4444 ${offerEnd}% ${rejectedEnd}%,
+          #9ca3af ${rejectedEnd}% 100%
+        )`
+  }}>
 
                                 <div className="w-30 h-30 rounded-full bg-white flex flex-col items-center justify-center">
                                     <h3 className="text-3xl font-bold">{Application.length}</h3>
@@ -144,7 +170,7 @@ useEffect(() => {
 
                     </div>
                     {/* upcoming-interview */}
-                    <div className="basis-[40%] h-70 overflow-hidden shadow-[0px_0px_30px_#ccc] dark:bg-white hover:-translate-y-1.75 transition duration-300 rounded-[20px]">
+                    <div className="basis-[40%]  h-70 overflow-hidden shadow-[0px_0px_30px_#ccc] dark:bg-white hover:-translate-y-1.75 transition duration-300 rounded-[20px]">
                         <h2 className="text-2xl py-2.5 px-2.5 text-[#47516b] font-bold font-raleway max-[640px]:text-center sm:text-center">Upcoming Interviews</h2>
                         <div className="flex flex-col gap-6 overflow-y-auto max-h-55 px-2.5 pb-2">
 
@@ -176,7 +202,7 @@ useEffect(() => {
             </section>
 
             <section className="w-full mt-7.5 px-10 max-[640px]:px-2 mb-7.5 ">
-                <div className="w-full max-w-292.5 mx-auto shadow-[0px_0px_30px_#ccc] px-6 rounded-[20px] dark:bg-white">
+                <div className="w-full  transition duration-300 hover:-translate-y-1.75 max-w-292.5 mx-auto shadow-[0px_0px_30px_#ccc] px-6 rounded-[20px] dark:bg-white">
 
                 
             <div className=" flex  justify-between max-[400px]:flex-col max-[400px]:justify-center   py-5">
@@ -186,7 +212,7 @@ useEffect(() => {
                  
             </div>
 
-            <div className="w-full max-w-292.5 mt-3 flex flex-col gap-2 ">
+            <div className="w-full  max-w-292.5 mt-3 flex flex-col gap-2 ">
 
              {Application.slice(0,3).map((app)=>
 
@@ -277,7 +303,7 @@ function IntervieContent({image,heading,para}){
 
 function RecentApp({image4,h4,span,btntext,btnstyling}){
     return(
- <div className="flex justify-between max-[400px]:flex-col  max-[640px]:py-2.5 items-center">
+ <div className="flex justify-between  max-[400px]:flex-col  max-[640px]:py-2.5 items-center">
                 <div className="flex gap-2 max-[640px]:gap-3  py-2.5">
                     <img src={image4} alt=""  className="w-15 h-15"/>
                     <div className="flex flex-col">
