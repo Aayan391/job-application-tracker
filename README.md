@@ -90,36 +90,27 @@ job-application-tracker/
 Follow these steps to run the project locally.
 
 **1. Clone the repository**
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+https://github.com/Aayan391/job-application-tracker.git
 
 **2. Navigate to the project directory**
-
-```bash
 cd job-application-tracker
-```
 
 **3. Install dependencies**
-
-```bash
 npm install
-```
+
 
 **4. Configure environment variables**
+VITE_SUPABASE_ANON_KEY = sb_publishable_9YAiLNTj-FySAvQwryc_iQ_gMD8sCSl
+VITE_SUPABASE_URL = https://yfmojugyynpsqcrisuto.supabase.co/rest/v1/
 
-Add your Supabase project URL and API key to your environment configuration.
 
 **5. Start the development server**
-
-```bash
 npm run dev
-```
+
 
 ## 🔗 Live Demo
 
-[View Live Project](YOUR_VERCEL_DEPLOYED_URL)
+https://job-application-tracker-delta-three.vercel.app/
 
 ## 👨‍💻 Author
 
