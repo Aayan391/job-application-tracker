@@ -5,24 +5,16 @@ A modern, responsive job application management platform built with React.js to 
 ## 📸 Screenshots
 
 ### Dashboard
-Get an overview of job applications and application statistics.
-
-![Dashboard](./screenshots/dashboard.png)
+![Dashboard](./screenshots/Dashboard.png)
 
 ### Explore Jobs
-Discover external job opportunities and explore available positions.
-
-![Explore Jobs](./screenshots/explore-jobs.png)
+![Explore Jobs](./screenshots/explorejob.png)
 
 ### Profile
-Manage personal information and user preferences.
-
 ![Profile](./screenshots/profile.png)
 
 ### Dark Mode
-Switch between light and dark themes for a comfortable browsing experience.
-
-![Dark Mode](./screenshots/dark-mode.png)
+![Dark Mode](./screenshots/darkmode.png)
 
 ## 🌐 Pages
 
